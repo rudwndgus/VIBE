@@ -84,18 +84,26 @@ test("Korean, Japanese, Brazilian Portuguese and other regional scripts", () => 
       layout.labels.filter((key) => items[key].text === "사랑해").length,
       1,
     );
-    const love = layout.labels.indexOf("ko");
-    const first = layout.labels.indexOf("ko_name");
-    assert.deepEqual(layout.labels.slice(love - 1, love + 2), [
-      "ko_like",
-      "ko",
-      "ko_like",
-    ]);
+    const points = layout.labels.map((key, i) => ({
+      key,
+      iso: map.regions[layout.countries[i]].iso,
+      lon: (layout.data[i * 6] * 180) / Math.PI,
+      lat: (layout.data[i * 6 + 1] * 180) / Math.PI,
+    }));
+    const at = (lon, lat) =>
+      points
+        .filter(
+          (p) => Math.abs(p.lon - lon) < 0.02 && Math.abs(p.lat - lat) < 0.02,
+        )
+        .map((p) => [p.iso, p.key]);
+    assert.deepEqual(at(130.87, 37.5), [["KR", "ko_like"]]);
+    assert.deepEqual(at(131.87, 37.24), [["KR", "ko"]]);
+    assert.deepEqual(at(129.4, 34.555), [["JP", "ja"]]);
+    assert.deepEqual(at(129.27, 34.265), [["JP", "ja"]]);
     assert.ok(
-      Math.abs(layout.data[love * 6 + 1] - layout.data[first * 6 + 1]) >
-        (4 * Math.PI) / 180,
+      points.filter((p) => p.iso === "KP").every((p) => p.key === "ko_like"),
     );
-    assert.equal(layout.labels.length, compact ? 35690 : 43328);
+    assert.equal(layout.labels.length, compact ? 35692 : 43330);
     for (const [iso, key] of Object.entries({
       KR: "ko_like",
       JP: "ja",

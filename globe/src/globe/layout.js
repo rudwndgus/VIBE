@@ -149,29 +149,29 @@ export function plan(map, items, compact = false) {
       at += width;
     }
   }
-  // Substitute ordinary cells without changing layout or highlighting either.
   if (hidden < 0) throw Error("Missing Korean mainland cell");
-  let distant = -1;
-  for (let i = 1; i < labels.length - 1; i++) {
-    if (map.regions[countries[i]].iso !== "KP" || labels[i] !== "ko_like")
-      continue;
-    const y = data[i * 6 + 1];
-    if (
-      Math.abs(y - data[(i - 1) * 6 + 1]) > step * rad * 0.1 ||
-      Math.abs(y - data[(i + 1) * 6 + 1]) > step * rad * 0.1 ||
-      labels[i - 1] !== "ko_like" ||
-      labels[i + 1] !== "ko_like"
-    )
-      continue;
-    if (distant < 0 || y > data[distant * 6 + 1]) distant = i;
-  }
-  if (distant < 0) throw Error("Missing second Korean mainland cell");
-  for (const [i, code] of [
-    [hidden, "ko_name"],
-    [distant, "ko"],
+  labels[hidden] = "ko_name";
+  tiles.splice(hidden * 4, 4, ...items.ko_name.rect);
+
+  // Small islands missed by the land scan. Append after allocation so existing
+  // text positions and animation seeds stay fixed. Sizes are typographic.
+  const kr = map.regions.findIndex((region) => region.iso === "KR");
+  for (const [lon, lat, key] of [
+    [130.87, 37.5, "ko_like"], // Ulleungdo
+    [131.87, 37.24, "ko"], // Dokdo
   ]) {
-    labels[i] = code;
-    tiles.splice(i * 4, 4, ...items[code].rect);
+    const height = 0.11 * rad;
+    data.push(
+      lon * rad,
+      lat * rad,
+      height * items[key].aspect,
+      height,
+      rng(),
+      rng(),
+    );
+    tiles.push(...items[key].rect);
+    labels.push(key);
+    countries.push(kr);
   }
   return {
     data: new Float32Array(data),
