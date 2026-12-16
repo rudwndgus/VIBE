@@ -13,15 +13,16 @@
 | Sakura | 절차적으로 자라는 벚꽃나무와 날씨, 빛, 생명체의 상호작용 | [작품 열기](https://rudwndgus.github.io/VIBE/sakura/) | [sakura/](sakura/) |
 | Heart | 새 떼가 여러 언어의 문구로 이루어진 입자 하트로 변하는 3D 애니메이션 | [작품 열기](https://rudwndgus.github.io/VIBE/heart/) | [heart/](heart/) |
 | Flower | 117개 언어의 사랑 문장으로 피어나는 꽃과 거울 반사 | [작품 열기](https://rudwndgus.github.io/VIBE/flower/) | [flower/](flower/) |
+| Globe | 언어권별 애정 표현으로 이루어진 분홍빛 지구 · 뉴욕에서 서울까지 | [직접 열기](https://rudwndgus.github.io/VIBE/globe/) | [globe/](globe/) |
 
-홈에서 감상할 작품을 선택합니다. 작품 왼쪽 위의 Joonghyunground를 누르면 홈으로 돌아옵니다.
+Globe는 위의 독립 주소에서 실행합니다. 홈에서 나머지 작품을 선택합니다. 작품 왼쪽 위의 Joonghyunground를 누르면 홈으로 돌아옵니다.
 
 ## 로컬 실행
 
 Node.js 22 이상과 npm을 권장합니다. 저장소 루트에서 다음 명령을 실행하고 출력된 로컬 주소를 엽니다.
 
 ```sh
-cd sakura   # 또는 cd heart, cd flower
+cd sakura   # 또는 cd heart, cd flower, cd globe
 npm ci
 npm run dev
 ```

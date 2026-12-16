@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Globe · Joonghyunground</title>
+    <meta name="theme-color" content="#060409" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23ffbacc' fill='%23231325'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='14' fill='none' stroke='%23ffbacc'/%3E%3C/svg%3E"
+    />
+    <link href="./globe.css" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas
+      aria-label="여러 언어의 사랑 문장들이 모여 만든 회전하는 지구"
+    ></canvas>
+    <div role="status">글자를 모으고 있어요…</div>
+    <main hidden>
+      <header>
+        <a href="../" aria-label="Joonghyunground 홈"
+          ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
+          >Joonghyunground</a
+        >
+      </header>
+      <aside>
+        <span>sentences</span><b id="words">0</b><span>languages</span
+        ><b id="languages">0</b>
+      </aside>
+      <footer>
+        <div id="caption" hidden></div>
+        <section id="places" hidden></section>
+        <section id="options" hidden>
+          <label
+            >자전 속도<input
+              id="speed"
+              type="range"
+              min="1"
+              max="40"
+              value="10"
+            /><output>1.0×</output></label
+          >
+          <label
+            >빛의 강도<input
+              id="glow"
+              type="range"
+              min="0"
+              max="200"
+              value="100"
+            /><output>100%</output></label
+          >
+          <label>언어 표시<input id="label" type="checkbox" /></label>
+          <label
+            >문장 수 표시<input id="count" type="checkbox" checked
+          /></label>
+        </section>
+        <nav aria-label="지구 조작"></nav>
+      </footer>
+    </main>
+    <script src="./globe.js" defer></script>
+  </body>
+</html>
