@@ -30,6 +30,21 @@ test("Korean, Japanese, Brazilian Portuguese and other regional scripts", () => 
   assert.ok(langs.every((w) => !w.text.includes("?")));
   for (const compact of [false, true]) {
     const layout = plan(map, items, compact);
+    const korean = layout.labels
+      .filter((_, i) => map.regions[layout.countries[i]].iso === "KR")
+      .map((k) => items[k].text);
+    const name = korean.indexOf("성주야");
+    assert.deepEqual(korean.slice(name, name + 3), [
+      "성주야",
+      "좋아해",
+      "사랑해",
+    ]);
+    for (const text of ["성주야", "사랑해"]) {
+      assert.equal(
+        layout.labels.filter((key) => items[key].text === text).length,
+        1,
+      );
+    }
     assert.ok(layout.labels.length > 18000); // Uniform, unusually wide test cells. Real glyph metrics are tested in the browser.
     for (const [iso, key] of Object.entries({
       KR: "ko_like",

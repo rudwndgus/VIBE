@@ -75,5 +75,5 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 
 Noto Serif Thai SemiBold
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
-Noto Serif KR (like-kr.ttf, Google Fonts subset)
+Noto Serif KR (korean-phrases.ttf, Google Fonts subset)
 (c) 2017-2024 Adobe (http://www.adobe.com/).

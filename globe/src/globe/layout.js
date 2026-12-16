@@ -62,6 +62,9 @@ export function plan(map, items, compact = false) {
     countries = [],
     { step, spans } = map;
   const stride = compact ? 1.25 : 1;
+  // Reserve a single mainland row just south of Seoul at both densities.
+  const dedication = ["ko_name", "ko_like", "ko"];
+  let placed = false;
   for (let i = 0; i < spans.length; i += 4) {
     const lat = spans[i] / 1000,
       start = spans[i + 1] / 1000,
@@ -70,23 +73,38 @@ export function plan(map, items, compact = false) {
     const region = map.regions[id];
     const factor = Math.cos(lat * rad);
     const length = (end - start) * factor;
+    const special =
+      !placed &&
+      region.iso === "KR" &&
+      Math.abs(lat - 37.095) < step / 2 &&
+      start < 127 &&
+      end > 129;
+    if (special) placed = true;
+    let column = 0;
     let at = 0;
     while (at < length - 0.09) {
       const r = rng();
-      const key =
-        regional(region.iso, start + at / factor, lat, r) || lists[id](r);
+      const key = special
+        ? dedication[column++]
+        : regional(region.iso, start + at / factor, lat, r) || lists[id](r);
       const item = items[key];
       const natural =
         Math.max(0.47, Math.min(2.25, item.aspect * step)) *
         stride *
         (0.91 + 0.18 * rng());
       const left = length - at;
-      const width = left < natural * 1.38 ? left : natural;
+      const width = special
+        ? length / dedication.length
+        : left < natural * 1.38
+          ? left
+          : natural;
       if (width < 0.16 && at > 0) break;
       const lon = start + (at + width / 2) / factor;
       const latitude = lat + step * (rng() - 0.5) * 0.106;
       const height =
-        step * (0.83 + rng() * 0.078) * Math.min(1, (1.46 * width) / natural);
+        step *
+        (0.83 + rng() * 0.078) *
+        (special ? 0.91 : Math.min(1, (1.46 * width) / natural));
       data.push(
         lon * rad,
         latitude * rad,

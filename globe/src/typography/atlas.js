@@ -6,7 +6,7 @@ export async function atlas() {
   const stacks = {};
   const files = [
     ...fonts,
-    { family: "like-kr", key: "like", file: "like-kr.ttf" },
+    { family: "like-kr", key: "like", file: "korean-phrases.ttf" },
   ];
   await Promise.all(
     files.map(async ({ family, key, file }) => {

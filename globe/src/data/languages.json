@@ -714,6 +714,12 @@
     "code": "ko_like"
   },
   {
+    "lang": "Korean",
+    "text": "성주야",
+    "font": "like",
+    "code": "ko_name"
+  },
+  {
     "lang": "Greenlandic",
     "text": "Asavakkit",
     "font": "latin",
