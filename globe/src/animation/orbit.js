@@ -129,6 +129,7 @@ export function gestures(canvas, orbit, radius, tap, signal) {
   on("pointerdown", (e) => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, e);
+    if (e.pointerType === "touch") orbit.goal = orbit.zoom;
     if (pointers.size === 1) {
       travel = 0;
       pinch = false;
@@ -152,7 +153,12 @@ export function gestures(canvas, orbit, radius, tap, signal) {
     if (travel < 2 && !pinch) return;
     orbit.interrupt();
     orbit.dragging = true;
-    if (od > 3 && distance > 3) orbit.zoomBy(distance / od);
+    if (pointers.size === 2 && od > 3 && distance > 3) {
+      // Follow the pinch directly so no zoom animation spills into a drag.
+      orbit.zoom = orbit.goal = clamp((orbit.zoom * distance) / od, 0.63, 59);
+    } else if (e.pointerType === "touch") {
+      orbit.goal = orbit.zoom;
+    }
     const scale = 58 / radius();
     const dlon =
         (-dx * scale) / Math.max(0.24, Math.cos((orbit.lat * Math.PI) / 180)),
@@ -169,6 +175,7 @@ export function gestures(canvas, orbit, radius, tap, signal) {
   function end(e) {
     if (!pointers.delete(e.pointerId)) return;
     if (pointers.size) {
+      if (pointers.size === 1) orbit.goal = orbit.zoom;
       position();
       return;
     }
@@ -180,6 +187,8 @@ export function gestures(canvas, orbit, radius, tap, signal) {
     on(type, end);
   on("wheel", (e) => {
     e.preventDefault();
+    if (pointers.size && pointers.values().next().value.pointerType === "touch")
+      return;
     orbit.zoomBy(
       Math.exp(
         clamp(

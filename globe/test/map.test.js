@@ -2,9 +2,46 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { land } from "../tools/map.js";
 import { plan } from "../src/globe/layout.js";
-import { Orbit } from "../src/animation/orbit.js";
+import { Orbit, gestures } from "../src/animation/orbit.js";
 import { readFileSync } from "node:fs";
 const map = land();
+test("lifting one finger after a pinch locks scale during the remaining drag", () => {
+  const canvas = new EventTarget();
+  canvas.setPointerCapture = () => {};
+  const o = new Orbit();
+  gestures(
+    canvas,
+    o,
+    () => 300,
+    () => {},
+    new AbortController().signal,
+  );
+  function touch(type, pointerId, x) {
+    canvas.dispatchEvent(
+      Object.assign(new Event(type), {
+        pointerId,
+        pointerType: "touch",
+        x,
+        y: 200,
+      }),
+    );
+  }
+  touch("pointerdown", 1, 120);
+  touch("pointerdown", 2, 210);
+  touch("pointermove", 2, 300);
+  o.tick(0.016);
+  touch("pointerup", 2, 300);
+  const { zoom, lon } = o;
+  for (let x = 130; x <= 210; x += 10) {
+    touch("pointermove", 1, x);
+    o.tick(0.016);
+    assert.equal(o.zoom, zoom);
+  }
+  assert.notEqual(o.lon, lon);
+  touch("pointerup", 1, 210);
+  o.tick(0.5);
+  assert.equal(o.zoom, zoom);
+});
 const langs = JSON.parse(readFileSync("src/data/languages.json", "utf8"));
 const items = Object.fromEntries(
   langs.map((w) => [w.code, { ...w, aspect: 3.9, rect: [0, 0, 1, 1] }]),

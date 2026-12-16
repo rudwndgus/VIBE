@@ -92,7 +92,22 @@ try {
           type: "touchEnd",
           touchPoints: [],
         });
+        if (!pinch) assert.equal((await state()).zoom, fixed.zoom);
       }
+      const pinched = await state();
+      assert.ok(pinched.zoom > 1.25);
+      for (let i = 0; i <= 6; i++) {
+        await session.send("Input.dispatchTouchEvent", {
+          type: i ? "touchMove" : "touchStart",
+          touchPoints: [{ id: 1, x: 185, y: 475 - i * 19 }],
+        });
+        assert.equal((await state()).zoom, pinched.zoom);
+      }
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      assert.ok(Math.abs((await state()).lat - pinched.lat) > 2);
     } else {
       await page.mouse.move(356, 300);
       await page.mouse.down();
