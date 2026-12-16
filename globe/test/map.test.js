@@ -43,7 +43,21 @@ test("Korean, Japanese, Brazilian Portuguese and other regional scripts", () => 
       layout.labels.filter((key) => items[key].text === "성주야").length,
       1,
     );
-    assert.ok(layout.labels.every((key) => items[key].text !== "사랑해"));
+    assert.equal(
+      layout.labels.filter((key) => items[key].text === "사랑해").length,
+      1,
+    );
+    const love = layout.labels.indexOf("ko");
+    const first = layout.labels.indexOf("ko_name");
+    assert.deepEqual(layout.labels.slice(love - 1, love + 2), [
+      "ko_like",
+      "ko",
+      "ko_like",
+    ]);
+    assert.ok(
+      Math.abs(layout.data[love * 6 + 1] - layout.data[first * 6 + 1]) >
+        (4 * Math.PI) / 180,
+    );
     assert.equal(layout.labels.length, compact ? 35690 : 43328);
     for (const [iso, key] of Object.entries({
       KR: "ko_like",

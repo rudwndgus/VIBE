@@ -149,10 +149,30 @@ export function plan(map, items, compact = false) {
       at += width;
     }
   }
-  // Swap only the glyphs. The name inherits an ordinary cell's size and light.
+  // Substitute ordinary cells without changing layout or highlighting either.
   if (hidden < 0) throw Error("Missing Korean mainland cell");
-  labels[hidden] = "ko_name";
-  tiles.splice(hidden * 4, 4, ...items.ko_name.rect);
+  let distant = -1;
+  for (let i = 1; i < labels.length - 1; i++) {
+    if (map.regions[countries[i]].iso !== "KP" || labels[i] !== "ko_like")
+      continue;
+    const y = data[i * 6 + 1];
+    if (
+      Math.abs(y - data[(i - 1) * 6 + 1]) > step * rad * 0.1 ||
+      Math.abs(y - data[(i + 1) * 6 + 1]) > step * rad * 0.1 ||
+      labels[i - 1] !== "ko_like" ||
+      labels[i + 1] !== "ko_like"
+    )
+      continue;
+    if (distant < 0 || y > data[distant * 6 + 1]) distant = i;
+  }
+  if (distant < 0) throw Error("Missing second Korean mainland cell");
+  for (const [i, code] of [
+    [hidden, "ko_name"],
+    [distant, "ko"],
+  ]) {
+    labels[i] = code;
+    tiles.splice(i * 4, 4, ...items[code].rect);
+  }
   return {
     data: new Float32Array(data),
     tiles: new Float32Array(tiles),
