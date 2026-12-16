@@ -33,7 +33,7 @@ try {
       assert.ok(
         await page.evaluate(
           () =>
-            document.images.length === 2 &&
+            document.images.length >= 2 &&
             [...document.images].every((i) => i.naturalWidth > 0) &&
             document.body.scrollWidth <= innerWidth,
         ),

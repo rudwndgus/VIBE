@@ -61,7 +61,7 @@
       }
       section {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(18px, 2.6vw, 38px);
       }
       a {
@@ -125,7 +125,7 @@
         border-color: #ffc0ce;
         color: #101012;
       }
-      @media (max-width: 660px) {
+      @media (max-width: 760px) {
         main {
           width: 90vw;
           padding: 28px 0;
@@ -207,6 +207,16 @@
               <path d="M5 19 19 5M5 5h14v14" />
             </svg></div
         ></a>
+        <a href="./flower/" aria-label="Flower 열기">
+          <figure><img src="./flower.jpg" alt="사랑의 문장으로 피어나는 분홍빛 꽃" /></figure>
+          <div class="line">
+            <small>03</small>
+            <h2>Flower</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </div>
+        </a>
       </section>
     </main>
   </body>
