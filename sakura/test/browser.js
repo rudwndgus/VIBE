@@ -101,6 +101,35 @@ try {
       await page.mouse.move(345, 240, { steps: 4 });
       await page.mouse.up();
       await page.mouse.wheel(0, 120);
+    } else {
+      const session = await page.context().newCDPSession(page);
+      const gesture = async (dy, spread) => {
+        for (let i = 0; i <= 5; i++) {
+          await session.send("Input.dispatchTouchEvent", {
+            type: i ? "touchMove" : "touchStart",
+            touchPoints: [-1, 1].map((sign, id) => ({
+              id: id + 1,
+              x: 185 + sign * (55 + spread * i / 5),
+              y: 380 + dy * i / 5,
+            })),
+          });
+        }
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchEnd", touchPoints: [],
+        });
+        return ev(() => art.stats());
+      };
+      const initial = await ev(() => art.stats());
+      const up = await gesture(-64, 0);
+      assert.ok(up.cameraY < initial.cameraY - 0.2);
+      assert.ok(up.targetY < initial.targetY - 0.2);
+      assert.ok(Math.abs(up.distance - initial.distance) < 0.05);
+      const down = await gesture(96, 0);
+      assert.ok(down.cameraY > up.cameraY + 0.2);
+      assert.ok(down.targetY > up.targetY + 0.2);
+      const zoom = await gesture(0, 32);
+      assert.ok(zoom.distance < down.distance);
+      console.log("Two-finger pan and pinch OK");
     }
     await act("weather");
     for (const id of ["clear", "rain", "snow", "wind", "fog", "storm"])

@@ -29,7 +29,9 @@ function start() {
     life = wildlife(scene, u, cherry, s);
   const orbit = new OrbitControls(camera, canvas);
   orbit.enableDamping = true;
-  orbit.enablePan = false;
+  orbit.enablePan = true;
+  orbit.screenSpacePanning = true;
+  orbit.touches.TWO = T.TOUCH.DOLLY_PAN;
   orbit.minDistance = 3;
   orbit.maxDistance = 42;
   orbit.maxPolarAngle = Math.PI * 0.498;
@@ -198,6 +200,9 @@ function start() {
           quality,
           ...renderer.info.memory,
           calls: renderer.info.render.calls,
+          cameraY: camera.position.y,
+          targetY: orbit.target.y,
+          distance: orbit.getDistance(),
           programs: renderer.info.programs.length,
         };
       },
