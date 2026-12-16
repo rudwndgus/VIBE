@@ -29,7 +29,7 @@ export class Orbit {
     this.time = 0;
     this.lon = cities.ny[1];
     this.lat = cities.ny[2];
-    this.zoom = this.goal = 1;
+    this.zoom = this.goal = 0.74;
     this.hold = 0;
     this.velocityX = this.velocityY = 0;
     this.journey = null;
@@ -63,6 +63,15 @@ export class Orbit {
   tick(dt) {
     this.time += dt;
     if (this.intro) {
+      if (this.time < 7.5) {
+        const phase = this.time / 7.5;
+        const sweep = phase - Math.sin(2 * Math.PI * phase) / (2 * Math.PI);
+        this.lon = cities.ny[1] - 360 * sweep;
+        this.lat = cities.ny[2] - 26 * Math.sin(Math.PI * phase) ** 2;
+        this.zoom = this.goal = 0.74 + 0.26 * ease(phase);
+        return;
+      }
+      this.zoom = this.goal = 1;
       const s = ease((this.time - DEPART) / CROSSING);
       this.lon = cities.ny[1] + delta(cities.kr[1], cities.ny[1]) * s;
       this.lat = mix(cities.ny[2], cities.kr[2], s) + Math.sin(Math.PI * s) * 9;

@@ -44,7 +44,7 @@ test("Korean, Japanese, Brazilian Portuguese and other regional scripts", () => 
       1,
     );
     assert.ok(layout.labels.every((key) => items[key].text !== "사랑해"));
-    assert.equal(layout.labels.length, compact ? 47586 : 57770);
+    assert.equal(layout.labels.length, compact ? 35690 : 43328);
     for (const [iso, key] of Object.entries({
       KR: "ko_like",
       JP: "ja",
@@ -69,7 +69,9 @@ test("Korean, Japanese, Brazilian Portuguese and other regional scripts", () => 
 });
 test("New York, Seoul, spin, reset and replay", () => {
   const o = new Orbit();
-  o.tick(8);
+  o.tick(3.5);
+  assert.ok(Math.abs(o.lon + 74.006) > 90);
+  o.tick(4.5);
   assert.equal(o.lon, -74.006);
   o.tick(1.15);
   assert.equal(o.lon, -74.006);

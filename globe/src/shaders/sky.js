@@ -12,7 +12,7 @@ export function atmosphere(u) {
  uniform float elapsed,glow;
  void main(){
  float d=length(ndc*bounds);
- float resolve=smoothstep(.65,7.6,elapsed);
+ float resolve=smoothstep(.25,3.6,elapsed);
  vec3 black=vec3(.021,.012,.034);
  vec3 plum=vec3(.067,.028,.091);
  float outer=exp(-max(0.,d-1.)*22.);

@@ -37,14 +37,18 @@ try {
       page.locator(selector)[mobile ? "tap" : "click"]();
     await page.goto(url + "?inspect" + (mobile ? "&seek=7.6" : ""));
     await page.waitForFunction(() => window.inspectGlobe !== undefined);
-    assert.equal((await state()).lon, -74.006);
+    if (!mobile) {
+      await page.waitForFunction(() => inspectGlobe().time > 2);
+      assert.ok(Math.abs((await state()).lon + 74.006) > 20);
+    }
     assert.equal(await page.evaluate(() => document.fonts.size), 37);
     await page.waitForFunction(() => inspectGlobe().time > 7.65);
+    assert.equal((await state()).lon, -74.006);
     const total = Number(
       (await page.locator("#words").innerText()).replaceAll(",", ""),
     );
     assert.equal(total, (await state()).count);
-    assert.equal(total, mobile ? 47586 : 57770);
+    assert.equal(total, mobile ? 35690 : 43328);
     await page.waitForFunction(() => inspectGlobe().time > 10.03);
     const korea = await state();
     assert.ok(Math.abs(korea.lon + 360 - 126.978) < 0.1);

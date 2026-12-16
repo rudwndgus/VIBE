@@ -61,9 +61,9 @@ export function plan(map, items, compact = false) {
     labels = [],
     countries = [],
     { step, spans } = map;
-  // Allocate twice the previous desktop/mobile budgets across actual land.
+  // Allocate 1.5 times the original desktop/mobile budgets across actual land.
   // Reserve one slot per coastal segment, then distribute the rest by width.
-  const target = compact ? 47586 : 57770;
+  const target = compact ? 35690 : 43328;
   const widths = map.regions.map(({ langs }) => {
     let weight = 0,
       width = 0;
