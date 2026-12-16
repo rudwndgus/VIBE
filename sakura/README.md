@@ -18,7 +18,7 @@
 
 - `npm test`는 나무 경로와 분기, 적설·해빙과 빗물, 바람과 번개를 확인합니다.
 - 빌드 후 `npm run check`는 설치된 Edge에서 데스크톱 및 모바일 에뮬레이션을 실행합니다. Chrome 사용 시 환경 변수 `BROWSER_CHANNEL`을 `chrome`으로 지정합니다.
-- `npm run check -- https://rudwndgus.github.io/VIBE/`로 공개 주소를 검사할 수 있습니다. 진단용 쿼리 `?inspect=1`에서만 `window.art`가 노출됩니다.
+- `npm run check -- https://rudwndgus.github.io/VIBE/sakura/`로 공개 주소를 검사할 수 있습니다. 진단용 쿼리 `?inspect=1`에서만 `window.art`가 노출됩니다.
 - 조합 테스트는 시간을 가속해 30개 조합을 네 번 순회합니다. GPU 리소스 개수와 가비지 컬렉션 후 JS 힙 변화를 비교합니다. 실제 휴대폰의 장시간 성능이나 발열까지 확인하는 검사는 아닙니다.
 
 ## 구성

@@ -1,4 +1,6 @@
-# VIBE — Creative Coding Laboratory
+# Joonghyunground
+
+[웹앱 열기](https://rudwndgus.github.io/VIBE/) · Creative Coding Laboratory
 
 코드로 움직임과 빛을 만들고, 사람의 입력에 따라 작품이 어떻게 변하는지 실험하는 개인 작업실입니다. 각 작품은 자체 소스, 의존성, 개발 서버와 빌드를 갖습니다.
 
@@ -9,22 +11,23 @@
 | 작품 | 실험 | 실행 | 소스 |
 | --- | --- | --- | --- |
 | Sakura | 절차적으로 자라는 벚꽃나무와 날씨, 빛, 생명체의 상호작용 | [작품 열기](https://rudwndgus.github.io/VIBE/sakura/) | [sakura/](sakura/) |
+| Heart | 새 떼가 여러 언어의 문구로 이루어진 입자 하트로 변하는 3D 애니메이션 | [작품 열기](https://rudwndgus.github.io/VIBE/heart/) | [heart/](heart/) |
 
-[기존 주소](https://rudwndgus.github.io/VIBE/)는 Sakura로 이동합니다. 쿼리와 해시도 유지합니다.
+홈에서 감상할 작품을 선택합니다. 작품 왼쪽 위의 Joonghyunground를 누르면 홈으로 돌아옵니다.
 
 ## 로컬 실행
 
 Node.js 22 이상과 npm을 권장합니다. 저장소 루트에서 다음 명령을 실행하고 출력된 로컬 주소를 엽니다.
 
 ```sh
-cd sakura
+cd sakura   # 또는 cd heart
 npm ci
 npm run dev
 ```
 
 ## 빌드와 배포
 
-Sakura 폴더에서 아래 명령으로 검사하고 정적 파일을 생성합니다. 브라우저 테스트에는 Edge가 필요합니다. 다른 Chromium 채널 설정은 [Sakura 문서](sakura/README.md)를 참고하세요.
+각 작품 폴더에서 아래 명령으로 검사하고 정적 파일을 생성합니다. 브라우저 테스트에는 Edge가 필요합니다. 다른 Chromium 채널 설정은 [Sakura 문서](sakura/README.md)를 참고하세요.
 
 ```sh
 npm test
@@ -36,7 +39,7 @@ GitHub Pages는 `main`의 `/docs`를 게시합니다. 소스와 해당 작품의
 
 ```sh
 cd ..
-git add sakura docs/sakura
+git add sakura docs/sakura   # Heart는 git add heart docs/heart
 git commit -m "Update Sakura"
 git push origin main
 ```
@@ -48,4 +51,4 @@ git push origin main
 3. HTML과 에셋은 상대 경로를 사용합니다. `/VIBE/ocean/`에서 직접 열어 새로고침과 리소스 로딩을 확인합니다.
 4. 프로젝트 README에 사용법과 라이선스를 기록하고 위 프로젝트 목록에 추가합니다.
 
-루트에는 통합 앱이나 공통 런타임이 없습니다. 각 프로젝트는 자체 배포 폴더만 별도 정적 호스트에 올려도 실행됩니다.
+홈은 docs/index.html에서 두 작품의 실제 렌더링 이미지를 사용합니다. 각 프로젝트는 자체 배포 폴더만 별도 정적 호스트에 올려도 실행됩니다.

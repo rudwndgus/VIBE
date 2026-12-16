@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Heart · Joonghyunground</title>
+    <meta name="theme-color" content="#060509" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='27'%3E❤️%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./art.css" />
+  </head>
+  <body>
+    <canvas
+      aria-label="새 떼가 사랑의 문구로 이루어진 하트가 되는 3D 애니메이션"
+    ></canvas>
+    <div id="status" role="status">Heart</div>
+    <div id="ui">
+      <a href="../" title="작품 목록" aria-label="Joonghyunground 홈"
+        ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
+        >Joonghyunground</a
+      >
+      <nav aria-label="재생 조작">
+        <button id="play" title="일시정지" aria-label="일시정지">
+          <svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></svg>
+        </button>
+        <input
+          aria-label="재생 위치"
+          type="range"
+          min="0"
+          max="24"
+          step="0.01"
+          value="0"
+        />
+        <button id="replay" title="다시 보기" aria-label="다시 보기">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6" />
+          </svg>
+        </button>
+        <button id="hide" title="조작 숨기기" aria-label="조작 숨기기">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 3l18 18M8 6Q16 3 22 12l-3 4M5 8l-3 4q6 9 15 6M9 9a4 4 0 0 0 6 6"
+            />
+          </svg>
+        </button>
+      </nav>
+    </div>
+    <script defer src="./art.js"></script>
+  </body>
+</html>

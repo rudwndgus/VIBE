@@ -1,1 +1,213 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIBE · Sakura</title><meta name="theme-color" content="#080c18"><style>body{background:#080c18;color:white}a{color:inherit}</style><script>location.replace('./sakura/'+location.search+location.hash)</script><a href="./sakura/">Sakura 열기</a></html>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101012" />
+    <title>Joonghyunground</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='27' fill='%23ffbccc'%3E✳%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101012;
+        color: #f7f6f4;
+        font:
+          16px Arial,
+          system-ui,
+          sans-serif;
+      }
+      main {
+        margin: auto;
+        width: min(1160px, 90vw);
+        padding: clamp(32px, 6vh, 88px) 0 40px;
+      }
+      header {
+        margin-bottom: clamp(24px, 4vh, 48px);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font:
+          12px ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 0.14em;
+        color: #c4c2c7;
+        text-transform: uppercase;
+      }
+      .flower {
+        width: 27px;
+        height: 27px;
+        stroke: #ffb3c1;
+        stroke-width: 2;
+        fill: none;
+      }
+      h1 {
+        font-size: clamp(30px, 9.9vw, 122px);
+        letter-spacing: -0.058em;
+        margin: 18px 0 0;
+        font-weight: 500;
+        line-height: 1.04;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(18px, 2.6vw, 38px);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        display: block;
+        min-width: 0;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #050409;
+        position: relative;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 5/4;
+        object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.25, 1);
+      }
+      a:hover img,
+      a:focus-visible img {
+        transform: scale(1.045);
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0 0;
+      }
+      h2 {
+        font-size: clamp(26px, 3.1vw, 42px);
+        letter-spacing: -0.045em;
+        margin: 0;
+        font-weight: 500;
+      }
+      small {
+        font:
+          13px ui-monospace,
+          Consolas,
+          monospace;
+        color: #bdbac0;
+      }
+      .arrow {
+        margin-left: auto;
+        width: 42px;
+        height: 42px;
+        border: 1px solid #636265;
+        border-radius: 50%;
+        padding: 10px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        transition: 0.3s;
+      }
+      a:hover .arrow,
+      a:focus-visible .arrow {
+        background: #ffc0ce;
+        border-color: #ffc0ce;
+        color: #101012;
+      }
+      @media (max-width: 660px) {
+        main {
+          width: 90vw;
+          padding: 28px 0;
+        }
+        section {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        h1 {
+          font-size: 10.65vw;
+          margin-top: 12px;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+        .flower {
+          width: 22px;
+          height: 22px;
+        }
+        .line {
+          padding-top: 10px;
+          gap: 10px;
+        }
+        .arrow {
+          width: 34px;
+          height: 34px;
+          padding: 7px;
+        }
+        img {
+          aspect-ratio: 1.48;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        img,
+        .arrow {
+          transition: none;
+        }
+        a:hover img {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">
+          <svg class="flower" viewBox="-20 -20 40 40" aria-hidden="true">
+            <ellipse rx="7" ry="18" />
+            <ellipse rx="7" ry="18" transform="rotate(60)" />
+            <ellipse rx="7" ry="18" transform="rotate(120)" /></svg
+          >Creative Coding Lab
+        </div>
+        <h1>Joonghyunground</h1>
+      </header>
+      <section aria-label="작품 선택">
+        <a href="./sakura/" aria-label="Sakura 열기"
+          ><figure>
+            <img src="./sakura.jpg" alt="노을 아래 꽃잎이 날리는 벚꽃나무" />
+          </figure>
+          <div class="line">
+            <small>01</small>
+            <h2>Sakura</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg></div
+        ></a>
+        <a href="./heart/" aria-label="Heart 열기"
+          ><figure>
+            <img
+              src="./heart.jpg"
+              alt="여러 언어의 사랑 문구로 만든 입자 하트"
+            />
+          </figure>
+          <div class="line">
+            <small>02</small>
+            <h2>Heart</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg></div
+        ></a>
+      </section>
+    </main>
+  </body>
+</html>
