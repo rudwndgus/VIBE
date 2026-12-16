@@ -25,7 +25,6 @@ async function start() {
   ]);
   const layout = plan(map, items, compact);
   const u = {
-    zoom: { value: 1 },
     bounds: { value: new T.Vector2() },
     elapsed: { value: 0 },
     glow: { value: 1 },
@@ -79,7 +78,6 @@ async function start() {
     camera.updateProjectionMatrix();
     u.bounds.value.set(w, h);
     u.radiusPx.value = radius * ratio;
-    u.zoom.value = orbit.zoom;
     u.elapsed.value = orbit.time;
     letters.rotation.set(
       (orbit.lat * Math.PI) / 180,

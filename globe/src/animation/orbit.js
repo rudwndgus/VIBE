@@ -85,7 +85,10 @@ export class Orbit {
       }
       return;
     }
-    this.zoom = mix(this.zoom, this.goal, 1 - Math.exp(-dt * 12));
+    this.zoom = Math.exp(
+      mix(Math.log(this.zoom), Math.log(this.goal), 1 - Math.exp(-dt * 10)),
+    );
+    if (Math.abs(this.zoom - this.goal) < 0.00001) this.zoom = this.goal;
     if (this.dragging) return;
     this.hold = Math.max(0, this.hold - dt);
     this.lon += this.velocityX * dt;
@@ -94,7 +97,8 @@ export class Orbit {
     this.velocityY *= Math.exp(-dt * 6.8);
     if (this.auto)
       this.lon -=
-        (dt * this.rate * ease(1 - this.hold / 1.9)) / this.zoom ** 1.5;
+        (dt * this.rate * ease(1 - this.hold / 1.9)) /
+        Math.max(1, this.zoom) ** 2;
   }
 }
 

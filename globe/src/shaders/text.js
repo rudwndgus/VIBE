@@ -2,7 +2,7 @@ export const vertexShader = `
 attribute vec4 locationSize;
 attribute vec2 seed;
 attribute vec4 tile;
-uniform float elapsed, radiusPx, zoom;
+uniform float elapsed, radiusPx;
 varying vec2 cell;
 varying vec4 atlasRect;
 varying vec3 lightColor;
@@ -19,8 +19,7 @@ void main(){
  float y=lat+position.y*height;
  float x=lon+position.x*width/max(.021,cos(y));
  vec3 normal=vec3(sin(x)*cos(y),sin(y),cos(x)*cos(y));
- vec3 p=normal*(1.+.00013*sin(seed.x*34.+elapsed*.62));
- vec3 view=(modelViewMatrix*vec4(p,1.)).xyz;
+ vec3 view=(modelViewMatrix*vec4(normal,1.)).xyz;
  float face=dot(mat3(modelViewMatrix)*normal,vec3(0.,0.,1.));
  float front=smoothstep(-.01,.06,face);
  vec3 center=vec3(sin(lon)*cos(lat),sin(lat),cos(lon)*cos(lat));
@@ -35,11 +34,7 @@ void main(){
  from.xy+=position.xy*locationSize.zw*(1.05+seed.y*.55);
  view=mix(view,from,loose);
  }
- // Ease into an oblique reading angle as the camera approaches the type.
- float closeUp=smoothstep(3.,24.,zoom)*arrival;
- float dy=view.y*zoom; float depth=1.+closeUp*.39*dy*inversesqrt(2.35+dy*dy);
- view.xy/=depth;
- view.y*=1.-.13*closeUp;
+ // Zoom only through the camera. Keep the surface fixed on the unit sphere.
  gl_Position=projectionMatrix*vec4(view,1.);
  cell=uv;
  atlasRect=tile;

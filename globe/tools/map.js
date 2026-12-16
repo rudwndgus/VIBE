@@ -51,7 +51,7 @@ function mix(iso) {
 
 // Scan polygon rings at the same latitudes used for text rows. Even/odd pairing
 // preserves inland holes without shipping all the polygon vertices to a phone.
-export function land(step = 0.37) {
+export function land(step = 0.25) {
   const regions = [],
     spans = [],
     missing = [];

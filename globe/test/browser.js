@@ -44,7 +44,7 @@ try {
       (await page.locator("#words").innerText()).replaceAll(",", ""),
     );
     assert.equal(total, (await state()).count);
-    assert.ok(total > 20000);
+    assert.equal(total, mobile ? 47586 : 57770);
     await page.waitForFunction(() => inspectGlobe().time > 10.03);
     const korea = await state();
     assert.ok(Math.abs(korea.lon + 360 - 126.978) < 0.1);

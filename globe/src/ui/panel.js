@@ -188,7 +188,8 @@ export function panel(orbit, u, layout, items, regions, signal) {
           index = i;
         }
       }
-      const word = items[layout.labels[index]];
+      const code = layout.labels[index];
+      const word = items[code === "ko_name" ? "ko_like" : code];
       caption.hidden = min > 0.0025;
       caption.textContent =
         (target ? cities[target][0] : regions[layout.countries[index]].name) +

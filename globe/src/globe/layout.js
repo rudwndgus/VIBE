@@ -61,64 +61,98 @@ export function plan(map, items, compact = false) {
     labels = [],
     countries = [],
     { step, spans } = map;
-  const stride = compact ? 1.25 : 1;
-  // Reserve a single mainland row just south of Seoul at both densities.
-  const dedication = ["ko_name", "ko_like", "ko"];
-  let placed = false;
+  // Allocate twice the previous desktop/mobile budgets across actual land.
+  // Reserve one slot per coastal segment, then distribute the rest by width.
+  const target = compact ? 47586 : 57770;
+  const widths = map.regions.map(({ langs }) => {
+    let weight = 0,
+      width = 0;
+    for (const [code, n] of Object.entries(langs)) {
+      weight += n;
+      width += n * Math.max(1.9, Math.min(6.1, items[code].aspect));
+    }
+    return (step * width) / weight;
+  });
+  const rows = [];
+  let total = 0;
   for (let i = 0; i < spans.length; i += 4) {
     const lat = spans[i] / 1000,
       start = spans[i + 1] / 1000,
       end = spans[i + 2] / 1000,
       id = spans[i + 3];
-    const region = map.regions[id];
     const factor = Math.cos(lat * rad);
     const length = (end - start) * factor;
-    const special =
-      !placed &&
-      region.iso === "KR" &&
-      Math.abs(lat - 37.095) < step / 2 &&
-      start < 127 &&
-      end > 129;
-    if (special) placed = true;
-    let column = 0;
-    let at = 0;
-    while (at < length - 0.09) {
+    const weight = Math.max(0, length / widths[id] - 0.82);
+    total += weight;
+    rows.push({ lat, start, id, factor, length, weight });
+  }
+  let cumulative = 0,
+    allocated = 0,
+    hidden = -1,
+    best = Infinity;
+  const remaining = target - rows.length;
+  for (const { lat, start, id, factor, length, weight } of rows) {
+    cumulative += weight;
+    const extra = Math.round((remaining * cumulative) / total);
+    const count = 1 + extra - allocated;
+    allocated = extra;
+    const region = map.regions[id];
+    const cells = [];
+    let sum = 0;
+    for (let j = 0; j < count; j++) {
       const r = rng();
-      const key = special
-        ? dedication[column++]
-        : regional(region.iso, start + at / factor, lat, r) || lists[id](r);
-      const item = items[key];
+      const key =
+        regional(
+          region.iso,
+          start + (length * (j + 0.5)) / count / factor,
+          lat,
+          r,
+        ) || lists[id](r);
       const natural =
-        Math.max(0.47, Math.min(2.25, item.aspect * step)) *
-        stride *
-        (0.91 + 0.18 * rng());
-      const left = length - at;
-      const width = special
-        ? length / dedication.length
-        : left < natural * 1.38
-          ? left
-          : natural;
-      if (width < 0.16 && at > 0) break;
-      const lon = start + (at + width / 2) / factor;
-      const latitude = lat + step * (rng() - 0.5) * 0.106;
-      const height =
+        Math.max(1.9, Math.min(6.1, items[key].aspect)) *
         step *
-        (0.83 + rng() * 0.078) *
-        (special ? 0.91 : Math.min(1, (1.46 * width) / natural));
+        (0.96 + 0.08 * rng());
+      cells.push({ key, natural });
+      sum += natural;
+    }
+    let at = 0;
+    for (const { key, natural } of cells) {
+      const width = (length * natural) / sum;
+      const lon = start + (at + width / 2) / factor;
+      const latitude = lat + step * (rng() - 0.5) * 0.06;
+      const height =
+        step * (0.945 + rng() * 0.045) * Math.min(1, (1.42 * width) / natural);
+      if (
+        region.iso === "KR" &&
+        key === "ko_like" &&
+        count >= 3 &&
+        at > 0 &&
+        at + width < length - 0.01
+      ) {
+        const score = (latitude - 36.1) ** 2 + (lon - 128.1) ** 2;
+        if (score < best) {
+          best = score;
+          hidden = labels.length;
+        }
+      }
       data.push(
         lon * rad,
         latitude * rad,
-        width * 0.982 * rad,
+        width * 0.995 * rad,
         height * rad,
         rng(),
         rng(),
       );
-      tiles.push(...item.rect);
+      tiles.push(...items[key].rect);
       labels.push(key);
       countries.push(id);
       at += width;
     }
   }
+  // Swap only the glyphs. The name inherits an ordinary cell's size and light.
+  if (hidden < 0) throw Error("Missing Korean mainland cell");
+  labels[hidden] = "ko_name";
+  tiles.splice(hidden * 4, 4, ...items.ko_name.rect);
   return {
     data: new Float32Array(data),
     tiles: new Float32Array(tiles),
