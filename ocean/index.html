@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>풍차섬 · 바다 낚시</title>
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="style.css">
+<body>
+<canvas id="view"></canvas><div id="shade"></div>
+<header>
+<section><svg class="sun" viewBox="0 0 40 40"><path d="M2 25h36M7 30h26M14 35h12M10 25a10 10 0 0 1 20 0M20 5v5M5 11l4 4m26-4-4 4M1 19l4 1m34-1-4 1"/></svg>
+<div><strong id="place">풍차섬</strong><div class="weather"><span id="hour">15:52</span><i></i><svg viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h8a3 3 0 1 1-3 3"/></svg>3.2 m/s</div></div></section>
+<canvas id="compass" width="680" height="130"></canvas>
+<nav><button id="bag"><svg viewBox="0 0 24 24"><path d="M2 12c5-8 12-8 17 0-5 8-12 8-17 0ZM18 12l4-5v10l-4-5M9 6l4-3 2 4M9 7q3 5 0 10"/><circle cx="6.5" cy="11" r=".6"/></svg>어망 <b id="count">0</b></button>
+<button id="audio" aria-label="소리 켜기"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="help" aria-label="조작법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .55-1 2M12 17v.1"/></svg></button></nav>
+</header>
+<footer>
+<div class="keys"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　이동</div><div><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>드래그로 시점 전환</div></div>
+<div id="stick" aria-label="배 조종"><div></div></div>
+<div id="center"><output id="hint" aria-live="polite"></output>
+<button id="cast"><svg viewBox="0 0 24 24"><path d="M15 7v9a6 6 0 1 1-12 0v-5l4 4"/><circle cx="15" cy="4" r="2.5"/></svg><span id="label">낚시 던지기</span><kbd>Space</kbd></button></div>
+<div class="meters"><div><svg viewBox="0 0 24 24"><path d="M2 6q2-2 5 0t5 0 5 0 5 0M12 10v11m-5-5 5 5 5-5"/></svg>수심<em id="depth">12.4</em>m</div><div><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-5"/><circle cx="12" cy="14" r="1"/></svg>속도<em id="speed">0.0</em>kn</div></div>
+</footer>
+<div id="loading">바다를 불러오는 중…</div>
+<dialog><form method="dialog"><button aria-label="닫기">×</button></form><div id="panel"></div></dialog>
+<script type="module" src="game.js"></script></body></html>
