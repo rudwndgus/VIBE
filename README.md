@@ -14,8 +14,9 @@
 | Heart | 새 떼가 여러 언어의 문구로 이루어진 입자 하트로 변하는 3D 애니메이션 | [작품 열기](https://rudwndgus.github.io/VIBE/heart/) | [heart/](heart/) |
 | Flower | 117개 언어의 사랑 문장으로 피어나는 꽃과 거울 반사 | [작품 열기](https://rudwndgus.github.io/VIBE/flower/) | [flower/](flower/) |
 | Globe | 언어권별 애정 표현으로 이루어진 분홍빛 지구 · 뉴욕에서 서울까지 | [직접 열기](https://rudwndgus.github.io/VIBE/globe/) | [globe/](globe/) |
+| Ocean · 풍차섬 | 맑은 바다 위를 항해하며 물고기 8종을 수집하는 3인칭 낚시 게임 | [게임 열기](https://rudwndgus.github.io/VIBE/ocean/) | [ocean 브랜치](https://github.com/rudwndgus/VIBE/tree/ocean/ocean) |
 
-Globe는 위의 독립 주소에서 실행합니다. 홈에서 나머지 작품을 선택합니다. 작품 왼쪽 위의 Joonghyunground를 누르면 홈으로 돌아옵니다.
+Globe와 Ocean은 위의 독립 주소에서 실행합니다. 홈에서 나머지 작품을 선택합니다. 홈에서 연 작품 왼쪽 위의 Joonghyunground를 누르면 홈으로 돌아옵니다.
 
 ## 로컬 실행
 
